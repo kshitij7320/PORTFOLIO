@@ -1,6 +1,6 @@
 # Kshitij Himanshu — Full-Stack SDE Portfolio & Systems Architecture
 
-> **Live Dark Slate / Stealth Terminal Bento Grid Portfolio** (`http://portfolio-kshitij.shop/`) engineered for high-density information presentation, interactive telemetry simulations, and production-grade software engineering case studies.
+> **Live Dark Slate / Stealth Terminal Bento Grid Portfolio** (`https://portfoliokshitij.online`) engineered for high-density information presentation, interactive telemetry simulations, and production-grade software engineering case studies.
 
 ---
 

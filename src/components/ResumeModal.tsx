@@ -276,7 +276,7 @@ ACHIEVEMENTS:
                     className="text-cyan-300 hover:underline inline-flex items-center gap-1"
                   >
                     <Globe className="w-3 h-3" />
-                    <span>portfolio-kshitij.shop</span>
+                    <span>portfoliokshitij.online</span>
                   </a>
                 </div>
               </div>

@@ -23,4 +23,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://portfolio-kshitij.shop/sitemap.xml
+Sitemap: https://www.portfoliokshitij.online/sitemap.xml

@@ -6,7 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { createHelmetMiddleware } from './security/helmetHeaders.js'
 import { syncVercelSecurityHeaders } from './security/syncVercelHeaders.js'
 
-const DEFAULT_CANONICAL_ORIGIN = 'https://portfolio-kshitij.shop'
+const DEFAULT_CANONICAL_ORIGIN = 'https://www.portfoliokshitij.online'
 
 function helmetSecurityPlugin() {
   return {
