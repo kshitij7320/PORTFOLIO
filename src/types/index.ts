@@ -1,6 +1,6 @@
 export interface TechBadge {
   name: string;
-  category: 'core' | 'frontend' | 'backend' | 'database' | 'infra' | 'tools';
+  category: 'core' | 'frontend' | 'backend' | 'database' | 'infra' | 'genai' | 'tools';
   icon?: string;
   level?: string;
 }
@@ -28,6 +28,14 @@ export interface ArchitectureNode {
   };
 }
 
+export interface ArchitectureBlueprint {
+  id: string;
+  tabLabel: string;
+  systemName: string;
+  slaLabel: string;
+  nodes: ArchitectureNode[];
+}
+
 export interface ProjectData {
   id: string;
   title: string;
@@ -42,15 +50,54 @@ export interface ProjectData {
   githubUrl?: string;
 }
 
+export type ProjectCategory = 'Systems & Backend' | 'GenAI & LLMs' | 'Frontend & UI';
+
+export interface ShowcaseProject {
+  id: string;
+  title: string;
+  period: string;
+  category: ProjectCategory;
+  badge: string;
+  summary: string;
+  highlights: string[];
+  metrics: string[];
+  tags: string[];
+  githubUrl?: string;
+  liveUrl?: string;
+  architectureNote: string;
+  codeSnippet: {
+    label: string;
+    language: string;
+    code: string;
+  };
+}
+
 export interface ExperienceItem {
   id: string;
   role: string;
   company: string;
+  tabLabel?: string;
   period: string;
   status: 'current' | 'completed';
   highlights: string[];
   metrics: string[];
   tags: string[];
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  date: string;
+  credentialUrl?: string;
+}
+
+export interface EducationItem {
+  degree: string;
+  institution: string;
+  location: string;
+  period: string;
+  mode: string;
 }
 
 export interface TerminalCommandOutput {

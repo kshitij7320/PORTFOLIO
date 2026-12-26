@@ -50,22 +50,22 @@ export const InstaScaledCaseStudyCell: React.FC = () => {
         <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 space-y-1">
           <div className="flex items-center gap-1.5 text-cyan-400 text-xs font-semibold">
             <ImageIcon className="w-3.5 h-3.5" />
-            <span>Payload Pipeline</span>
+            <span>Media Pipeline</span>
           </div>
-          <span className="text-base font-bold font-mono text-white block">-35% Size</span>
+          <span className="text-base font-bold font-mono text-white block">-35% Payload</span>
           <p className="text-[10px] text-zinc-400 font-mono leading-tight">
-            Multer buffer streaming + ImageKit automated WebP transcoding.
+            Multer + ImageKit server compression (+30% delivery speed).
           </p>
         </div>
 
         <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 space-y-1">
           <div className="flex items-center gap-1.5 text-indigo-400 text-xs font-semibold">
             <ShieldAlert className="w-3.5 h-3.5" />
-            <span>Auth Blacklisting</span>
+            <span>Auth & API Speed</span>
           </div>
           <span className="text-base font-bold font-mono text-white block">-38% Exploits</span>
           <p className="text-[10px] text-zinc-400 font-mono leading-tight">
-            Redis in-memory token invalidation on concurrent signouts.
+            Redis JWT blacklisting (3 flows) & -20% API query latency.
           </p>
         </div>
       </div>
@@ -79,7 +79,7 @@ export const InstaScaledCaseStudyCell: React.FC = () => {
             </Badge>
           ))}
         </div>
-        <span className="text-[11px] font-mono text-emerald-400">8 Endpoints Shipped</span>
+        <span className="text-[11px] font-mono text-emerald-400">30K+ Users • 8 APIs</span>
       </div>
     </BentoCard>
   );

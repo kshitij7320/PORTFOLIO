@@ -84,21 +84,26 @@ export const AlgorithmicCell: React.FC = () => {
         </div>
       ) : (
         /* Platform Breakdown View */
-        <div className="grid grid-cols-3 gap-2 my-auto">
-          <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 text-center">
-            <span className="text-base font-bold font-mono text-amber-400 block">300+</span>
-            <span className="text-[10px] text-zinc-400 block font-mono">LeetCode</span>
-            <span className="text-[9px] text-emerald-400">Top 15%</span>
+        <div className="space-y-2 my-auto">
+          <div className="grid grid-cols-3 gap-2">
+            <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 text-center">
+              <span className="text-base font-bold font-mono text-amber-400 block">80+</span>
+              <span className="text-[10px] text-zinc-400 block font-mono">LeetCode</span>
+              <span className="text-[9px] text-emerald-400">Top 15%</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 text-center">
+              <span className="text-base font-bold font-mono text-indigo-400 block">320+</span>
+              <span className="text-[10px] text-zinc-400 block font-mono">CodeChef</span>
+              <span className="text-[9px] text-zinc-400">3★ Div-2</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 text-center">
+              <span className="text-base font-bold font-mono text-emerald-400 block">80+</span>
+              <span className="text-[10px] text-zinc-400 block font-mono">HackerRank</span>
+              <span className="text-[9px] text-amber-400">5★ Problem</span>
+            </div>
           </div>
-          <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 text-center">
-            <span className="text-base font-bold font-mono text-indigo-400 block">120+</span>
-            <span className="text-[10px] text-zinc-400 block font-mono">CodeChef</span>
-            <span className="text-[9px] text-zinc-400">3★ Div-2</span>
-          </div>
-          <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 text-center">
-            <span className="text-base font-bold font-mono text-emerald-400 block">80+</span>
-            <span className="text-[10px] text-zinc-400 block font-mono">HackerRank</span>
-            <span className="text-[9px] text-amber-400">5★ Problem</span>
+          <div className="px-2.5 py-1.5 rounded-lg bg-zinc-950/60 border border-white/5 text-center text-[10px] font-mono text-zinc-400">
+            +20 Solved across <span className="text-zinc-200">InterviewBit</span> & <span className="text-zinc-200">SPOJ</span>
           </div>
         </div>
       )}
@@ -107,9 +112,9 @@ export const AlgorithmicCell: React.FC = () => {
       <div className="pt-2 mt-2 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-zinc-400">
         <span className="flex items-center gap-1 text-zinc-400">
           <Trophy className="w-3 h-3 text-amber-400" />
-          <span>Contest Verified</span>
+          <span>5 Platforms Verified</span>
         </span>
-        <span className="text-indigo-400">Time: O(N log N) avg</span>
+        <span className="text-indigo-400">B.Tech ECE &apos;25</span>
       </div>
     </BentoCard>
   );

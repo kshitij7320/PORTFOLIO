@@ -74,14 +74,14 @@ export const TelemetryCell: React.FC = () => {
 
         {/* Metric 3 */}
         <div className="p-2.5 rounded-xl bg-zinc-950/70 border border-white/5 flex flex-col justify-between">
-          <span className="text-[10px] font-mono text-zinc-400">Reliability</span>
+          <span className="text-[10px] font-mono text-zinc-400">GitHub Shipped</span>
           <div className="my-1">
             <span className="text-lg md:text-xl font-bold font-mono text-emerald-400 block tracking-tight">
-              99.9%
+              46+
             </span>
-            <span className="text-[10px] text-zinc-400 font-mono">SLA Uptime</span>
+            <span className="text-[10px] text-zinc-400 font-mono">Repositories</span>
           </div>
-          <span className="text-[9px] text-zinc-400 border-t border-white/5 pt-1">Zero Sev-1</span>
+          <span className="text-[9px] text-zinc-400 border-t border-white/5 pt-1">-12% Error Rate</span>
         </div>
       </div>
 

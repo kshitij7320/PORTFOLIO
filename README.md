@@ -1,6 +1,6 @@
-# Kshitij Himanshu — SDE Portfolio & Systems Architecture
+# Kshitij Himanshu — Full-Stack SDE Portfolio & Systems Architecture
 
-> **Live Dark Slate / Stealth Terminal Bento Grid Portfolio** engineered for high-density information presentation, interactive telemetry simulations, and production-grade software engineering practices.
+> **Live Dark Slate / Stealth Terminal Bento Grid Portfolio** (`http://portfolio-kshitij.shop/`) engineered for high-density information presentation, interactive telemetry simulations, and production-grade software engineering case studies.
 
 ---
 
@@ -18,24 +18,24 @@
 
 | Cell # | Component | Span (Desktop) | Description & Features |
 |---|---|---|---|
-| **Cell 1** | `HeroCell` | Col 8, Row 2 | High-impact headline, live status badge with pulsing emerald indicator, core tech stack ribbon, prominent "Download Resume" & "Contact Me" CTAs. |
-| **Cell 2** | `AlgorithmicCell` | Col 4, Row 1 | 500+ DSA problems solved across LeetCode, CodeChef, and HackerRank. Visual breakdown meters for Graph Algorithms, Dynamic Programming, and System Design. |
-| **Cell 3** | `TelemetryCell` | Col 4, Row 1 | Real-time cluster telemetry: 30k+ active users, 40% Redis query latency reduction, 99.9% uptime SLA, and live simulated p99 jitter (~24ms). |
-| **Cell 4** | `MoodifyCaseStudyCell` | Col 7, Row 2 | Primary Case Study: Real-Time AI Audio Engine (WebRTC + MediaPipe at 15 FPS, Express/Redis backend). Interactive emotion-state selector, real-time vector inference, and animated audio spectrum visualizer. |
-| **Cell 5** | `ArchitectureViewerCell` | Col 5, Row 2 | Interactive Distributed System Architecture Viewer diagramming data path: `[Client WebRTC (15 FPS)] -> [JWT Guard] -> [Redis Cache] -> [Node.js Express Controller] -> [MongoDB/ImageKit]`. Includes clickable node inspector and interactive "Trace Path" packet simulator. |
-| **Cell 6** | `InstaScaledCaseStudyCell`| Col 6, Row 1 | Secondary Case Study: Scaled Social Platform with 8 RESTful APIs, Mongoose compound indexing, Multer + ImageKit payload optimization (-35%), and Redis JWT blacklisting (-38% unauthorized logins). |
-| **Cell 7** | `TerminalCommandCell` | Col 6, Row 1 | Embedded mini-CLI console simulating commands (`whoami`, `cat skills.json`, `run-healthcheck`, `view-contact`, `clear`) plus global `Cmd + K` trigger. |
-| **Cell 8** | `ExperienceCell` | Col 8, Row 1 | Professional experience at Coding Club India (5 shipped modules, 15+ fixed race conditions, -12% error rate) and Bluestock Fintech (IPO and Stock Exchange engines). |
-| **Cell 9** | `ContactDockCell` | Col 4, Row 1 | One-click copy email feedback (`kshitij.mern@gmail.com`), GitHub & LinkedIn direct access, PGP cryptographic hash verification (`sha256:...`). |
+| **Cell 1** | `HeroCell` | Col 8, Row 2 | High-impact SDE headline, live status badge (`Immediate Joiner • ≤15 Days`), core tech stack ribbon (`React`, `TypeScript`, `Node.js`, `Express`, `NestJS`, `PostgreSQL`, `MongoDB`, `Redis`, `Redux/Zustand`, `Tailwind`, `Docker`, `LangGraph/RAG`), Resume & Contact CTAs. |
+| **Cell 2** | `AlgorithmicCell` | Col 4, Row 1 | `500+` DSA problems solved across LeetCode (`80+`), CodeChef (`320+`), HackerRank (`80+`), InterviewBit & SPOJ. Visual competency meters for Graph Algorithms, Dynamic Programming, and System Design. |
+| **Cell 3** | `TelemetryCell` | Col 4, Row 1 | Real-time production metrics: `30,000+` active users across 2 production platforms, `40%` Redis (`ioredis`) query latency reduction, `46+` GitHub repositories (`-12%` error rate), and simulated p99 jitter (~24ms). |
+| **Cell 4** | `MoodifyCaseStudyCell` | Col 7, Row 2 | Primary Case Study: Real-Time AI Emotion Music Engine (WebRTC + MediaPipe at `15 FPS` across 6 expression categories, Express/Redis/MongoDB/ImageKit/`node-id3`). Interactive emotion selector and live audio spectrum visualizer. |
+| **Cell 5** | `ArchitectureViewerCell` | Col 5, Row 2 | Interactive Distributed System Architecture Viewer diagramming `[Client WebRTC (15 FPS)] -> [JWT/RBAC Guard] -> [Redis (ioredis) Cache] -> [Node.js / NestJS Service Layer] -> [PostgreSQL / MongoDB & ImageKit]`. Includes node trade-off inspector and packet trace simulator. |
+| **Cell 6** | `InstaScaledCaseStudyCell`| Col 6, Row 1 | Secondary Case Study: Scaled Social Platform (`30,000+` users, `8` RESTful APIs with `-20%` response time, Multer + ImageKit `-35%` payload & `+30%` delivery speed, Redis JWT blacklisting `-38%` unauthorized logins). |
+| **Cell 7** | `TerminalCommandCell` | Col 6, Row 1 | Embedded mini-CLI console supporting `whoami`, `cat skills.json`, `projects`, `certs`, `run-healthcheck`, `view-contact`, `resume`, and `clear`, plus global `Cmd + K` trigger. |
+| **Cell 8** | `ProjectsShowcaseCell` | Col 12, Row 1 | Filterable showcase (`Systems & Backend`, `GenAI & LLMs`, `Frontend & UI`) covering **Shodh a Code** (`NestJS + PostgreSQL 16 + Hardened Docker Sandbox Judge`), **StockPulse** (`Node.js ES2024 WAL Inventory & GST Engine`), **AI-Battle** (`LangChain/LangGraph Multi-LLM Judge`), **Perplexity Clone 2.0** (`Tavily + Socket.io`), **FinanceIQ** (Live TypeScript/Zustand/Recharts Dashboard), and **MacOS Portfolio & AI Resume Analyser**. |
+| **Cell 9** | `ExperienceCell` | Col 8, Row 1 | Work Experience: **Freelance Full Stack Developer (SDE)** (`Jun 2026 – Present`) and **Software Development Engineer Intern at Coding Club India** (`Jan 2026 – Sep 2026`, 5 shipped modules, `-18%` API latency, `-12%` error rate, `-22%` defect turnaround). |
+| **Cell 10** | `ContactDockCell` | Col 4, Row 1 | One-click copy for email (`kshitij.mern@gmail.com`) & phone (`+91-8789791324`), GitHub (`@kshitij7320`) & LinkedIn links, and GPG fingerprint verification. |
 
 ---
 
 ## ⌨️ Global Shortcuts & Interactive Features
 
-- **`Cmd + K` / `Ctrl + K`**: Triggers full-screen Command Palette with fuzzy search and quick navigation.
-- **Resume Modal**: Printable, downloadable CV viewer highlighting verified credentials.
+- **`Cmd + K` / `Ctrl + K`**: Triggers full-screen Command Palette with fuzzy search, section jumps, and direct links to live demos & repositories.
+- **Resume Modal**: Printable, downloadable Curriculum Vitae viewer with one-click plain-text copy, full skills matrix, experience, flagship projects, B.Tech ECE education (`GL Bajaj Institute of Technology & Management, Aug 2021 – Jun 2025`), and verified certifications.
 - **Mobile Bottom Dock**: Optimized thumb-zone dock for iOS/Android touch targets (min 44×44px).
-- **Interactive Packet Simulation**: Trace real-time telemetry through each microservice node.
 
 ---
 

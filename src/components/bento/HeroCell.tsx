@@ -58,9 +58,9 @@ export const HeroCell: React.FC<HeroCellProps> = ({
       {/* Main Content Area */}
       <div className="space-y-4 my-auto">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs uppercase tracking-widest font-mono text-indigo-400 font-semibold">
-              // Systems & Full-Stack Engineer
+              // Full-Stack SDE • MERN, NestJS & GenAI • {PERSONAL_INFO.experience}
             </span>
           </div>
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.12]">
@@ -72,8 +72,8 @@ export const HeroCell: React.FC<HeroCellProps> = ({
         </div>
 
         <p className="text-sm text-zinc-400 max-w-2xl leading-relaxed font-normal">
-          Specializing in event-driven microservices, client-side vision pipelines, and in-memory Redis caching. 
-          Architecting resilient distributed systems designed to handle 30k+ concurrent user sessions with sub-50ms p99 response times.
+          Architecting responsive React & TypeScript SPAs, scalable Node.js / Express.js / NestJS backends,
+          PostgreSQL & MongoDB schemas, Redis (ioredis) caching, hardened Docker sandboxes, and LangChain / LangGraph RAG workflows serving 30,000+ users.
         </p>
 
         {/* Tech Stack Badge Ribbon */}
@@ -83,7 +83,7 @@ export const HeroCell: React.FC<HeroCellProps> = ({
             <span>Core Engineering Stack</span>
           </div>
           <div className="flex flex-wrap gap-1.5 sm:gap-2">
-            {CORE_TECH_BADGES.slice(0, 7).map((tech) => (
+            {CORE_TECH_BADGES.slice(0, 10).map((tech) => (
               <Badge
                 key={tech.name}
                 variant="default"
@@ -92,8 +92,8 @@ export const HeroCell: React.FC<HeroCellProps> = ({
                 {tech.name}
               </Badge>
             ))}
-            <Badge variant="outline" className="text-zinc-500 font-mono py-1 px-2.5 text-xs">
-              +Docker/AWS
+            <Badge variant="outline" className="text-zinc-400 font-mono py-1 px-2.5 text-xs">
+              +Docker • LangGraph • RAG
             </Badge>
           </div>
         </div>

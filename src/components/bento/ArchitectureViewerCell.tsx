@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { BentoCard } from '../ui/BentoCard';
 import { Badge } from '../ui/Badge';
-import { ARCHITECTURE_NODES } from '../../data/portfolioData';
-import { ArchitectureNode } from '../../types';
+import { ARCHITECTURE_BLUEPRINTS } from '../../data/portfolioData';
+import { ArchitectureBlueprint, ArchitectureNode } from '../../types';
 import {
   Workflow,
   Radio,
@@ -12,16 +12,42 @@ import {
   Database,
   Play,
   ArrowRight,
-  Info,
-  CheckCircle2,
-  Cpu,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 
 export const ArchitectureViewerCell: React.FC = () => {
-  const [selectedNode, setSelectedNode] = useState<ArchitectureNode>(ARCHITECTURE_NODES[2]); // Redis default
+  const [activeBlueprintId, setActiveBlueprintId] = useState<string>(
+    ARCHITECTURE_BLUEPRINTS[0].id
+  );
+  const currentBlueprint: ArchitectureBlueprint =
+    ARCHITECTURE_BLUEPRINTS.find((b) => b.id === activeBlueprintId) ||
+    ARCHITECTURE_BLUEPRINTS[0];
+
+  const [selectedNode, setSelectedNode] = useState<ArchitectureNode>(
+    currentBlueprint.nodes[0]
+  );
   const [isSimulating, setIsSimulating] = useState(false);
   const [simStep, setSimStep] = useState<number>(-1);
+  const intervalRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (intervalRef.current) {
+        window.clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
+
+  const handleSelectBlueprint = (blueprint: ArchitectureBlueprint) => {
+    if (intervalRef.current) {
+      window.clearInterval(intervalRef.current);
+      intervalRef.current = null;
+    }
+    setIsSimulating(false);
+    setSimStep(-1);
+    setActiveBlueprintId(blueprint.id);
+    setSelectedNode(blueprint.nodes[0]);
+  };
 
   const getNodeIcon = (type: ArchitectureNode['type']) => {
     switch (type) {
@@ -40,68 +66,115 @@ export const ArchitectureViewerCell: React.FC = () => {
 
   const handleSimulate = () => {
     if (isSimulating) return;
+    const nodes = currentBlueprint.nodes;
     setIsSimulating(true);
     setSimStep(0);
+    setSelectedNode(nodes[0]);
 
-    const stepInterval = setInterval(() => {
+    intervalRef.current = window.setInterval(() => {
       setSimStep((prev) => {
-        if (prev >= ARCHITECTURE_NODES.length - 1) {
-          clearInterval(stepInterval);
-          setTimeout(() => {
+        const next = prev + 1;
+        if (next >= nodes.length) {
+          if (intervalRef.current) {
+            window.clearInterval(intervalRef.current);
+            intervalRef.current = null;
+          }
+          window.setTimeout(() => {
             setIsSimulating(false);
             setSimStep(-1);
-          }, 800);
+          }, 700);
           return prev;
         }
-        return prev + 1;
+        setSelectedNode(nodes[next]);
+        return next;
       });
-    }, 450);
+    }, 520);
   };
 
   return (
     <BentoCard
       id="architecture-cell"
-      ariaLabel="Interactive Distributed System Architecture Viewer"
+      ariaLabel="Interactive Multi-System Distributed Architecture Viewer"
       colSpan="col-span-1 md:col-span-2 lg:col-span-5"
       rowSpan="lg:row-span-2"
       className="justify-between min-h-[540px] md:min-h-[580px]"
       glowColor="rgba(99, 102, 241, 0.25)"
     >
       {/* Header */}
-      <div className="flex items-center justify-between mb-3">
-        <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-indigo-950/60 border border-indigo-500/30 text-indigo-400">
-            <Workflow className="w-4 h-4" />
+      <div className="space-y-3 mb-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2">
+            <div className="p-2 rounded-xl bg-indigo-950/60 border border-indigo-500/30 text-indigo-400">
+              <Workflow className="w-4 h-4" />
+            </div>
+            <div>
+              <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 block">
+                System Blueprints
+              </span>
+              <h2 className="text-sm font-semibold text-white">
+                {currentBlueprint.systemName}
+              </h2>
+            </div>
           </div>
-          <div>
-            <span className="text-[11px] font-mono uppercase tracking-wider text-zinc-400 block">
-              Distributed Data Path
+
+          {/* Simulate Request Button */}
+          <button
+            type="button"
+            onClick={handleSimulate}
+            disabled={isSimulating}
+            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-indigo-600/30 border border-white/10 hover:border-indigo-500/40 text-xs font-mono text-zinc-200 transition-all cursor-pointer disabled:opacity-50 flex-shrink-0"
+            title="Trace live packet across nodes"
+          >
+            <Play
+              className={`w-3 h-3 text-indigo-400 ${
+                isSimulating ? 'animate-spin' : ''
+              }`}
+            />
+            <span>
+              {isSimulating ? `Hop ${simStep + 1}/${currentBlueprint.nodes.length}` : 'Trace Path'}
             </span>
-            <h2 className="text-sm font-semibold text-white">System Architecture</h2>
-          </div>
+          </button>
         </div>
 
-        {/* Simulate Request Button */}
-        <button
-          onClick={handleSimulate}
-          disabled={isSimulating}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-800/80 hover:bg-indigo-600/30 border border-white/10 hover:border-indigo-500/40 text-xs font-mono text-zinc-200 transition-all cursor-pointer disabled:opacity-50"
-          title="Send test packet through pipeline"
+        {/* 3-System Blueprint Switcher Bar */}
+        <div
+          role="group"
+          aria-label="Select production system architecture"
+          className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
         >
-          <Play className={`w-3 h-3 text-indigo-400 ${isSimulating ? 'animate-spin' : ''}`} />
-          <span>{isSimulating ? `Packet @ Node ${simStep + 1}` : 'Trace Path'}</span>
-        </button>
+          {ARCHITECTURE_BLUEPRINTS.map((bp) => {
+            const isActive = bp.id === currentBlueprint.id;
+            return (
+              <button
+                key={bp.id}
+                type="button"
+                aria-pressed={isActive}
+                onClick={(e) => {
+                  handleSelectBlueprint(bp);
+                  e.currentTarget.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+                }}
+                className={`relative flex-none px-2.5 py-1 rounded-lg text-[11px] font-mono font-medium transition-colors cursor-pointer border ${
+                  isActive
+                    ? 'bg-indigo-600/25 text-white border-indigo-500/50 after:content-[""] after:absolute after:inset-x-2 after:bottom-0 after:border-b-2 after:border-indigo-400'
+                    : 'bg-zinc-950/70 text-zinc-400 border-white/8 hover:text-zinc-200 hover:border-white/20'
+                }`}
+              >
+                {bp.tabLabel}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Interactive Node Flowchart Strip */}
       <div className="space-y-2 my-auto">
         <div className="text-[11px] font-mono text-zinc-400 flex items-center justify-between mb-1">
-          <span>Click any node to inspect trade-offs:</span>
-          <span className="text-emerald-400">P99 End-to-End: ~32ms</span>
+          <span>Inspect node trade-offs:</span>
+          <span className="text-emerald-400">{currentBlueprint.slaLabel}</span>
         </div>
 
         <div className="space-y-2">
-          {ARCHITECTURE_NODES.map((node, index) => {
+          {currentBlueprint.nodes.map((node, index) => {
             const isSelected = selectedNode.id === node.id;
             const isPacketHere = simStep === index;
 
@@ -123,10 +196,10 @@ export const ArchitectureViewerCell: React.FC = () => {
                   />
                 )}
 
-                <div className="relative z-10 flex items-center justify-between">
-                  <div className="flex items-center gap-2.5">
+                <div className="relative z-10 flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <div
-                      className={`p-1.5 rounded-lg border transition-colors ${
+                      className={`p-1.5 rounded-lg border transition-colors flex-shrink-0 ${
                         isSelected
                           ? 'bg-indigo-500/20 border-indigo-500/40 text-indigo-300'
                           : 'bg-zinc-900 border-white/5 text-zinc-400 group-hover/node:text-zinc-200'
@@ -134,22 +207,22 @@ export const ArchitectureViewerCell: React.FC = () => {
                     >
                       {getNodeIcon(node.type)}
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-zinc-200 block">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-1.5">
+                        <span className="text-xs font-semibold text-zinc-200 truncate block">
                           {node.title}
                         </span>
-                        {index < ARCHITECTURE_NODES.length - 1 && (
-                          <ArrowRight className="w-2.5 h-2.5 text-zinc-600 hidden sm:inline" />
+                        {index < currentBlueprint.nodes.length - 1 && (
+                          <ArrowRight className="w-2.5 h-2.5 text-zinc-600 hidden sm:inline flex-shrink-0" />
                         )}
                       </div>
-                      <span className="text-[10px] text-zinc-400 font-mono block">
+                      <span className="text-[10px] text-zinc-400 font-mono truncate block">
                         {node.subtitle}
                       </span>
                     </div>
                   </div>
 
-                  <div className="text-right font-mono">
+                  <div className="text-right font-mono flex-shrink-0">
                     <span className="text-xs font-bold text-indigo-400 block">
                       {node.latency}
                     </span>

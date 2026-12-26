@@ -18,11 +18,11 @@ export const Footer: React.FC = () => {
             <span className="text-indigo-400">{PERSONAL_INFO.title}</span>
           </div>
           <p className="text-zinc-400 text-[11px]">
-            Engineered for high-throughput distributed systems & client-side AI inference.
+            Full-Stack SDE (MERN, TypeScript, NestJS, PostgreSQL, Redis, Docker & LangGraph/RAG) • B.Tech ECE &apos;25.
           </p>
           <div className="flex items-center justify-center md:justify-start gap-2 pt-1 text-[10px] text-emerald-400">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            <span>ALL SYSTEMS OPERATIONAL • SLA: 99.9%</span>
+            <span>IMMEDIATE JOINER (≤15 DAYS) • {PERSONAL_INFO.repoCount} REPOS • SLA: 99.9%</span>
           </div>
         </div>
 

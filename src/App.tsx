@@ -8,6 +8,7 @@ import { MoodifyCaseStudyCell } from './components/bento/MoodifyCaseStudyCell';
 import { ArchitectureViewerCell } from './components/bento/ArchitectureViewerCell';
 import { InstaScaledCaseStudyCell } from './components/bento/InstaScaledCaseStudyCell';
 import { TerminalCommandCell } from './components/bento/TerminalCommandCell';
+import { ProjectsShowcaseCell } from './components/bento/ProjectsShowcaseCell';
 import { ExperienceCell } from './components/bento/ExperienceCell';
 import { ContactDockCell } from './components/bento/ContactDockCell';
 import { CommandPalette } from './components/CommandPalette';
@@ -100,10 +101,13 @@ export const App: React.FC = () => {
             onOpenContact={handleOpenContact}
           />
 
-          {/* Cell 8: Experience & Engineering Highlights (Col 8, Row 1) */}
+          {/* Cell 8: Flagship Distributed Systems, GenAI & Full-Stack Projects Showcase (Col 12) */}
+          <ProjectsShowcaseCell />
+
+          {/* Cell 9: Experience & Engineering Highlights (Col 8, Row 1) */}
           <ExperienceCell />
 
-          {/* Cell 9: Contact Dock & Cryptographic Hash (Col 4, Row 1) */}
+          {/* Cell 10: Contact Dock & Cryptographic Hash (Col 4, Row 1) */}
           <ContactDockCell />
         </div>
       </main>

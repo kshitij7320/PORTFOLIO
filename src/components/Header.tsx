@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {PERSONAL_INFO.name}
               </span>
               <span className="text-[10px] font-mono text-indigo-400 block tracking-wider leading-none mt-1">
-                // SDE • SYSTEMS
+                // FULL-STACK SDE • GENAI
               </span>
             </div>
           </button>
@@ -73,24 +73,35 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-1 text-xs font-mono text-zinc-400">
           <button
+            type="button"
             onClick={() => scrollToSection('moodify-cell')}
             className="px-3 py-1.5 rounded-lg hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
           >
             // moodify
           </button>
           <button
+            type="button"
             onClick={() => scrollToSection('architecture-cell')}
             className="px-3 py-1.5 rounded-lg hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
           >
             // architecture
           </button>
           <button
+            type="button"
+            onClick={() => scrollToSection('projects-cell')}
+            className="px-3 py-1.5 rounded-lg hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
+          >
+            // projects
+          </button>
+          <button
+            type="button"
             onClick={() => scrollToSection('dsa-cell')}
             className="px-3 py-1.5 rounded-lg hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
           >
             // dsa
           </button>
           <button
+            type="button"
             onClick={() => scrollToSection('experience-cell')}
             className="px-3 py-1.5 rounded-lg hover:text-white hover:bg-zinc-900 transition-colors cursor-pointer"
           >

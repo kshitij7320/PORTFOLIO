@@ -7,6 +7,9 @@ import {
   Activity,
   Workflow,
   Sparkles,
+  FolderGit2,
+  Briefcase,
+  ExternalLink,
   Command,
   ArrowRight,
   Check,
@@ -87,8 +90,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       action: copyEmail,
     },
     {
+      id: 'jump-projects',
+      title: 'Jump to Flagship Projects (Shodh a Code, StockPulse, AI-Battle, FinanceIQ)',
+      category: 'Navigation',
+      icon: <FolderGit2 className="w-4 h-4 text-indigo-400" />,
+      action: () => scrollToCell('projects-cell'),
+    },
+    {
+      id: 'jump-experience',
+      title: 'Jump to Work Experience (Freelance SDE & Coding Club India)',
+      category: 'Navigation',
+      icon: <Briefcase className="w-4 h-4 text-emerald-400" />,
+      action: () => scrollToCell('experience-cell'),
+    },
+    {
       id: 'jump-moodify',
-      title: 'Jump to Moodify: Real-Time AI Audio Engine',
+      title: 'Jump to Moodify: Real-Time AI Emotion Music Engine',
       category: 'Navigation',
       icon: <Sparkles className="w-4 h-4 text-indigo-400" />,
       action: () => scrollToCell('moodify-cell'),
@@ -115,8 +132,28 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       action: () => scrollToCell('dsa-cell'),
     },
     {
+      id: 'financeiq-live',
+      title: 'Open FinanceIQ Live Analytics Dashboard',
+      category: 'External',
+      icon: <ExternalLink className="w-4 h-4 text-emerald-400" />,
+      action: () => {
+        window.open('https://finance-frontend-demo-pro.netlify.app/', '_blank');
+        onClose();
+      },
+    },
+    {
+      id: 'shodh-repo',
+      title: 'Open Shodh a Code Repo (NestJS + Docker Sandbox Judge)',
+      category: 'External',
+      icon: <GithubIcon className="w-4 h-4 text-zinc-300" />,
+      action: () => {
+        window.open('https://github.com/kshitij7320/Backend-Assessment', '_blank');
+        onClose();
+      },
+    },
+    {
       id: 'github',
-      title: 'Visit GitHub Profile (@kshitij7320)',
+      title: `Visit GitHub Profile (@kshitij7320 • ${PERSONAL_INFO.repoCount} Repos)`,
       category: 'External',
       icon: <GithubIcon className="w-4 h-4 text-zinc-300" />,
       action: () => {

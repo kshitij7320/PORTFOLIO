@@ -16,6 +16,7 @@
     "@mui/styled-engine-sc": "^7.3.3",
     "@tailwindcss/vite": "^4.1.14",
     "clsx": "^2.1.1",
+    "helmet": "^8.3.0",
     "lucide-react": "^1.55.0",
     "motion": "^14.1.0",
     "react": "^19.1.0",

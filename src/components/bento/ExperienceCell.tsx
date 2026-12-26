@@ -37,14 +37,15 @@ export const ExperienceCell: React.FC = () => {
           {EXPERIENCE_ITEMS.map((item) => (
             <button
               key={item.id}
+              type="button"
               onClick={() => setActiveExpId(item.id)}
-              className={`px-2.5 py-1 rounded transition-colors ${
+              className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
                 activeExpId === item.id
                   ? 'bg-zinc-800 text-white font-medium border border-white/5'
                   : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
-              {item.company.replace('Fintech', '')}
+              {item.tabLabel || item.company}
             </button>
           ))}
         </div>
@@ -62,9 +63,17 @@ export const ExperienceCell: React.FC = () => {
         >
           <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-white/5 pb-2">
             <div>
-              <h3 className="text-base font-bold text-white tracking-tight">
-                {currentExp.role}
-              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                <h3 className="text-base font-bold text-white tracking-tight">
+                  {currentExp.role}
+                </h3>
+                {currentExp.status === 'current' && (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/30 text-[10px] font-mono text-emerald-400">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span>Active</span>
+                  </span>
+                )}
+              </div>
               <span className="text-xs font-medium text-indigo-400">{currentExp.company}</span>
             </div>
             <span className="text-xs font-mono text-zinc-400 flex items-center gap-1.5">

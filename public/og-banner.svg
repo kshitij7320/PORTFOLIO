@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bgGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090A0F" />
+      <stop offset="55%" stop-color="#111322" />
+      <stop offset="100%" stop-color="#090A0F" />
+    </linearGradient>
+    <linearGradient id="accentStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bgGlow)" />
+  <rect x="36" y="36" width="1128" height="558" rx="28" fill="#0D0F18" stroke="url(#accentStroke)" stroke-width="2" />
+
+  <!-- Status Pill -->
+  <rect x="84" y="84" width="410" height="38" rx="19" fill="#062E22" stroke="#10B981" stroke-opacity="0.45" />
+  <circle cx="108" cy="103" r="6" fill="#10B981" />
+  <text x="126" y="109" font-family="monospace, sans-serif" font-size="16" font-weight="600" fill="#34D399">
+    IMMEDIATE JOINER (≤15 DAYS) • OPEN TO SDE ROLES
+  </text>
+
+  <!-- Identity -->
+  <text x="84" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">
+    Kshitij Himanshu
+  </text>
+  <text x="84" y="246" font-family="monospace, sans-serif" font-size="25" font-weight="600" fill="#818CF8">
+    Full-Stack Software Development Engineer • Distributed Systems &amp; GenAI
+  </text>
+  <text x="84" y="294" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#A1A1AA">
+    React • TypeScript • Node.js • Express • NestJS • PostgreSQL • MongoDB • Redis • Docker • LangGraph / RAG
+  </text>
+
+  <!-- Metric Boxes -->
+  <g transform="translate(84, 350)">
+    <rect x="0" y="0" width="245" height="122" rx="18" fill="#131624" stroke="#27272A" />
+    <text x="24" y="54" font-family="monospace, sans-serif" font-size="36" font-weight="800" fill="#FFFFFF">30,000+</text>
+    <text x="24" y="88" font-family="monospace, sans-serif" font-size="16" fill="#34D399">Active Users Served</text>
+
+    <rect x="268" y="0" width="245" height="122" rx="18" fill="#131624" stroke="#27272A" />
+    <text x="292" y="54" font-family="monospace, sans-serif" font-size="36" font-weight="800" fill="#818CF8">500+</text>
+    <text x="292" y="88" font-family="monospace, sans-serif" font-size="16" fill="#A1A1AA">DSA Problems Solved</text>
+
+    <rect x="536" y="0" width="245" height="122" rx="18" fill="#131624" stroke="#27272A" />
+    <text x="560" y="54" font-family="monospace, sans-serif" font-size="36" font-weight="800" fill="#34D399">46+</text>
+    <text x="560" y="88" font-family="monospace, sans-serif" font-size="16" fill="#A1A1AA">GitHub Repositories</text>
+
+    <rect x="804" y="0" width="245" height="122" rx="18" fill="#131624" stroke="#27272A" />
+    <text x="828" y="54" font-family="monospace, sans-serif" font-size="36" font-weight="800" fill="#FBBF24">-40%</text>
+    <text x="828" y="88" font-family="monospace, sans-serif" font-size="16" fill="#A1A1AA">Redis Query Latency</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="84" y="544" font-family="monospace, sans-serif" font-size="18" fill="#71717A">
+    portfolio-kshitij.shop   •   github.com/kshitij7320   •   linkedin.com/in/kshitij-himanshu
+  </text>
+</svg>

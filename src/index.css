@@ -69,3 +69,65 @@
   border-color: rgba(99, 102, 241, 0.35);
   box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.15), 0 8px 16px -6px rgba(0, 0, 0, 0.5);
 }
+
+/* Native modal dialog scroll containment (Modern Web Guidance) */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Clean A4 ATS print isolation for Curriculum Vitae */
+@media print {
+  @page {
+    margin: 12mm;
+    size: A4;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  header,
+  footer,
+  aside,
+  dialog,
+  #main-content,
+  .no-print {
+    display: none !important;
+  }
+
+  #resume-modal-wrapper,
+  #resume-modal-card,
+  #resume-print-sheet {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #resume-print-sheet * {
+    color: #111827 !important;
+    background: transparent !important;
+    border-color: #d1d5db !important;
+    box-shadow: none !important;
+  }
+}
