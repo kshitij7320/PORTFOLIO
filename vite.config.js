@@ -3,8 +3,28 @@ import path from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
+import { createHelmetMiddleware } from './security/helmetHeaders.js'
+import { syncVercelSecurityHeaders } from './security/syncVercelHeaders.js'
 
 const DEFAULT_CANONICAL_ORIGIN = 'https://portfolio-kshitij.shop'
+
+function helmetSecurityPlugin() {
+  return {
+    name: 'vite-helmet-security-plugin',
+    configureServer(server) {
+      server.middlewares.use(createHelmetMiddleware('dev'))
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(createHelmetMiddleware('preview'))
+    },
+    buildStart() {
+      // Keep vercel.json synchronized with Helmet.js headers during local builds
+      if (!process.env.VERCEL) {
+        syncVercelSecurityHeaders()
+      }
+    },
+  }
+}
 
 function vercelSeoDomainPlugin(siteOrigin) {
   const todayIso = new Date().toISOString().slice(0, 10)
@@ -46,7 +66,12 @@ export default defineConfig(({ mode }) => {
   const siteOrigin = rawOrigin.trim().replace(/\/+$/, '')
 
   return {
-    plugins: [react(), tailwindcss(), vercelSeoDomainPlugin(siteOrigin)],
+    plugins: [
+      helmetSecurityPlugin(),
+      react(),
+      tailwindcss(),
+      vercelSeoDomainPlugin(siteOrigin),
+    ],
     build: {
       rollupOptions: {
         output: {
