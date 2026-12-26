@@ -53,7 +53,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), geolocation=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+          "value": "camera=(), geolocation=(), microphone=(), payment=(), usb=()"
         }
       ]
     },
@@ -80,7 +80,7 @@
       ]
     },
     {
-      "source": "/(robots\\.txt|sitemap\\.xml|site\\.webmanifest)",
+      "source": "/(robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms\\.txt)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -91,7 +91,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-banner\\.png|og-banner\\.svg).*)",
+      "source": "/((?!assets/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms\\.txt|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-banner\\.png|og-banner\\.svg).*)",
       "destination": "/index.html"
     }
   ]

@@ -1,0 +1,18 @@
+# Kshitij Himanshu — Full-Stack Developer (SDE) Portfolio
+
+> Kshitij Himanshu is a Full-Stack Software Development Engineer based in Noida, India (immediate joiner, 15 days or less). He builds production web apps with React, TypeScript, Node.js, Express, NestJS, PostgreSQL, MongoDB, Redis and Docker, and GenAI systems with LangChain, LangGraph and RAG.
+
+## Profile
+- [Portfolio](https://www.portfoliokshitij.online/): interactive portfolio with projects, architecture walkthroughs and experience
+- [GitHub](https://github.com/kshitij7320): 46+ public repositories
+- [LinkedIn](https://www.linkedin.com/in/kshitij-himanshu/)
+
+## Flagship projects
+- [Shodh a Code](https://github.com/kshitij7320/Backend-Assessment): multi-tenant coding contest backend (NestJS, PostgreSQL 16, Docker sandbox judge)
+- [StockPulse](https://github.com/kshitij7320/Business_Demo_App): offline-first inventory and GST billing engine (Node.js, WAL crash recovery)
+- [AI-Battle](https://github.com/kshitij7320/AI-Battle): multi-LLM comparison and judge platform (LangChain, LangGraph)
+- [FinanceIQ](https://finance-frontend-demo-pro.netlify.app/): live React and TypeScript financial analytics dashboard
+
+## Contact
+- Email: kshitij.mern@gmail.com
+- Phone: +91-8789791324

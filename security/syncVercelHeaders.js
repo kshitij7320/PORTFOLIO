@@ -40,7 +40,7 @@ export function syncVercelSecurityHeaders(rootDir = process.cwd()) {
         ],
       },
       {
-        source: '/(robots\\.txt|sitemap\\.xml|site\\.webmanifest)',
+        source: '/(robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms\\.txt)',
         headers: [
           {
             key: 'Cache-Control',
@@ -52,7 +52,7 @@ export function syncVercelSecurityHeaders(rootDir = process.cwd()) {
     rewrites: [
       {
         source:
-          '/((?!assets/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-banner\\.png|og-banner\\.svg).*)',
+          '/((?!assets/|robots\\.txt|sitemap\\.xml|site\\.webmanifest|llms\\.txt|favicon\\.svg|favicon-32x32\\.png|apple-touch-icon\\.png|icon-192\\.png|icon-512\\.png|og-banner\\.png|og-banner\\.svg).*)',
         destination: '/index.html',
       },
     ],

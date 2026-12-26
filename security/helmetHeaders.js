@@ -4,7 +4,7 @@ const PUBLIC_EMBEDDABLE_ASSET_REGEX =
   /^\/(og-banner\.png|og-banner\.svg|favicon\.svg|favicon-32x32\.png|apple-touch-icon\.png|icon-192\.png|icon-512\.png)$/
 
 const PERMISSIONS_POLICY_VALUE =
-  'camera=(), geolocation=(), microphone=(), payment=(), usb=(), interest-cohort=()'
+  'camera=(), geolocation=(), microphone=(), payment=(), usb=()'
 
 /**
  * Builds Helmet v8 options tailored to each runtime environment:

@@ -32,7 +32,9 @@ function vercelSeoDomainPlugin(siteOrigin) {
   return {
     name: 'vercel-seo-domain-plugin',
     transformIndexHtml(html) {
-      return html.replaceAll(DEFAULT_CANONICAL_ORIGIN, siteOrigin)
+      return html
+        .replaceAll(DEFAULT_CANONICAL_ORIGIN, siteOrigin)
+        .replaceAll('__BUILD_DATE__', todayIso)
     },
     closeBundle() {
       const outDir = path.resolve(process.cwd(), 'dist')
