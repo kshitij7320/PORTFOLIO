@@ -15,7 +15,7 @@
   <rect x="36" y="36" width="1128" height="558" rx="28" fill="#0D0F18" stroke="url(#accentStroke)" stroke-width="2" />
 
   <!-- Status Pill -->
-  <rect x="84" y="84" width="410" height="38" rx="19" fill="#062E22" stroke="#10B981" stroke-opacity="0.45" />
+  <rect x="84" y="84" width="522" height="38" rx="19" fill="#062E22" stroke="#10B981" stroke-opacity="0.45" />
   <circle cx="108" cy="103" r="6" fill="#10B981" />
   <text x="126" y="109" font-family="monospace, sans-serif" font-size="16" font-weight="600" fill="#34D399">
     IMMEDIATE JOINER (≤15 DAYS) • OPEN TO SDE ROLES
@@ -25,7 +25,7 @@
   <text x="84" y="198" font-family="system-ui, -apple-system, sans-serif" font-size="64" font-weight="800" fill="#FFFFFF">
     Kshitij Himanshu
   </text>
-  <text x="84" y="246" font-family="monospace, sans-serif" font-size="25" font-weight="600" fill="#818CF8">
+  <text x="84" y="246" font-family="monospace, sans-serif" font-size="23" font-weight="600" fill="#818CF8">
     Full-Stack Software Development Engineer • Distributed Systems &amp; GenAI
   </text>
   <text x="84" y="294" font-family="system-ui, -apple-system, sans-serif" font-size="21" fill="#A1A1AA">

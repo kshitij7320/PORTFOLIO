@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { HeroCell } from './components/bento/HeroCell';
@@ -11,9 +11,14 @@ import { TerminalCommandCell } from './components/bento/TerminalCommandCell';
 import { ProjectsShowcaseCell } from './components/bento/ProjectsShowcaseCell';
 import { ExperienceCell } from './components/bento/ExperienceCell';
 import { ContactDockCell } from './components/bento/ContactDockCell';
-import { CommandPalette } from './components/CommandPalette';
-import { ResumeModal } from './components/ResumeModal';
 import { MobileBottomDock } from './components/MobileBottomDock';
+
+const CommandPalette = lazy(() =>
+  import('./components/CommandPalette').then((m) => ({ default: m.CommandPalette }))
+);
+const ResumeModal = lazy(() =>
+  import('./components/ResumeModal').then((m) => ({ default: m.ResumeModal }))
+);
 
 export const App: React.FC = () => {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
@@ -51,6 +56,14 @@ export const App: React.FC = () => {
 
   return (
     <div className="relative min-h-screen bg-[#090A0F] text-zinc-100 antialiased selection:bg-indigo-500/30 selection:text-indigo-200 flex flex-col font-sans">
+      {/* Keyboard Accessibility Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-indigo-600 focus:text-white focus:font-mono focus:text-xs focus:shadow-xl"
+      >
+        Skip to main content
+      </a>
+
       {/* Subtle ambient lighting gradients */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-indigo-600/10 rounded-full blur-[140px] opacity-70" />
@@ -122,19 +135,23 @@ export const App: React.FC = () => {
         onOpenContact={handleOpenContact}
       />
 
-      {/* Global Interactive Command Palette (Cmd + K) */}
-      <CommandPalette
-        isOpen={isCommandPaletteOpen}
-        onClose={() => setIsCommandPaletteOpen(false)}
-        onOpenResume={() => setIsResumeOpen(true)}
-        onOpenContact={handleOpenContact}
-      />
-
-      {/* Interactive Resume Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
+      {/* Deferred Overlay Modals */}
+      <Suspense fallback={null}>
+        {isCommandPaletteOpen && (
+          <CommandPalette
+            isOpen={isCommandPaletteOpen}
+            onClose={() => setIsCommandPaletteOpen(false)}
+            onOpenResume={() => setIsResumeOpen(true)}
+            onOpenContact={handleOpenContact}
+          />
+        )}
+        {isResumeOpen && (
+          <ResumeModal
+            isOpen={isResumeOpen}
+            onClose={() => setIsResumeOpen(false)}
+          />
+        )}
+      </Suspense>
     </div>
   );
 };

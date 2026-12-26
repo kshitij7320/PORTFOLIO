@@ -1,0 +1,26 @@
+{
+  "name": "Kshitij Himanshu — Full-Stack SDE Portfolio",
+  "short_name": "Kshitij SDE",
+  "description": "Full-Stack Software Development Engineer (SDE) portfolio showcasing distributed backend systems, NestJS Docker sandbox judge, WAL engines, and LangGraph GenAI applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090A0F",
+  "theme_color": "#090A0F",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

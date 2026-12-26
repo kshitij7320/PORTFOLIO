@@ -1,0 +1,26 @@
+# Search Engine & AI Recruiter Crawler Policy — Kshitij Himanshu SDE Portfolio
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: LinkedInBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://portfolio-kshitij.shop/sitemap.xml

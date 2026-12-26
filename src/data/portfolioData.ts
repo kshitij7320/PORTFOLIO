@@ -22,7 +22,7 @@ export const PERSONAL_INFO = {
   email: 'kshitij.mern@gmail.com',
   github: 'https://github.com/kshitij7320',
   linkedin: 'https://www.linkedin.com/in/kshitij-himanshu/',
-  portfolioUrl: 'http://portfolio-kshitij.shop/',
+  portfolioUrl: 'https://portfolio-kshitij.shop/',
   repoCount: '46+',
   resumeUrl: '#resume',
   pgpKey: '4A9F 183C E77D B214',
